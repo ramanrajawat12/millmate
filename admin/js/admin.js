@@ -13,11 +13,12 @@
     const $$ = (sel) => document.querySelectorAll(sel);
 
     // ====== Server API Helper ======
+    const API_BASE_URL = 'https://millmate.up.railway.app';
     async function apiFetch(endpoint, options = {}) {
         if (!options.headers) options.headers = {};
         options.headers['X-Admin-Password'] = adminPassword;
         try {
-            const res = await fetch(endpoint, options);
+            const res = await fetch(API_BASE_URL + endpoint, options);
             const data = await res.json();
             if (!res.ok) throw new Error(data.error || 'Server error');
             return data;

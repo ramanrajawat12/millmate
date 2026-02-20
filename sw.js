@@ -1,5 +1,5 @@
 // MillMate Service Worker — Basic offline caching
-const CACHE_NAME = 'millmate-v2';
+const CACHE_NAME = 'millmate-v3';
 const ASSETS = [
     './',
     './index.html',
