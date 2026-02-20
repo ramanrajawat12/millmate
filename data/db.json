@@ -1,0 +1,71 @@
+{
+  "grain_rates": [
+    {
+      "id": 1,
+      "item_name": "Wheat",
+      "category": "grain",
+      "grinding_rate": 3
+    },
+    {
+      "id": 2,
+      "item_name": "Maize",
+      "category": "grain",
+      "grinding_rate": 10
+    },
+    {
+      "id": 3,
+      "item_name": "Bajra",
+      "category": "grain",
+      "grinding_rate": 5
+    },
+    {
+      "id": 4,
+      "item_name": "Jowar",
+      "category": "grain",
+      "grinding_rate": 5
+    },
+    {
+      "id": 5,
+      "item_name": "Other Grain",
+      "category": "grain",
+      "grinding_rate": 10
+    }
+  ],
+  "masala_rates": [
+    {
+      "id": 6,
+      "item_name": "Wet Masala",
+      "category": "masala",
+      "grinding_rate": 20
+    },
+    {
+      "id": 7,
+      "item_name": "Dry Masala",
+      "category": "masala",
+      "grinding_rate": 30
+    }
+  ],
+  "wheat_price": 28,
+  "bookings": [
+    {
+      "id": 1,
+      "name": "Test User",
+      "phone": "9876543210",
+      "item_name": "Wheat",
+      "category": "grain",
+      "service_mode": "own",
+      "quantity": 5,
+      "grinding_rate": 3,
+      "wheat_price": 0,
+      "total_price": 15,
+      "date": "2026-02-21",
+      "time_slot": "8:00 - 9:00 AM",
+      "payment_status": "Pay at Pickup",
+      "payment_method": "Cash",
+      "masala_item": "",
+      "status": "Pending",
+      "created_at": "2026-02-20T14:44:59.760Z"
+    }
+  ],
+  "next_id": 2
+}

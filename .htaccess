@@ -1,0 +1,10 @@
+# Deny access to db config
+<FilesMatch "config\.php$">
+    Deny from all
+</FilesMatch>
+
+# Block direct directory listing
+Options -Indexes
+
+# Rewrite engine (for future use)
+RewriteEngine On

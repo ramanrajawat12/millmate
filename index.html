@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="description"
+        content="MillMate — Book grain and masala grinding at your local flour mill. Pick your slot, see the price, come and collect.">
+    <meta name="theme-color" content="#EDE6D8">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <title>MillMate — Your Neighbourhood Flour Mill</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="lang-en">
+
+    <!-- ==================== USER LOGIN ==================== -->
+    <div id="screen-login" class="screen login-screen active">
+        <div class="login-card">
+            <img src="icons/logo.png" alt="MillMate" class="login-logo-img">
+            <p class="login-subtitle">
+                <span class="t-en">Your Neighbourhood Flour Mill</span>
+                <span class="t-hi">आपकी पड़ोस की आटा चक्की</span>
+            </p>
+
+            <!-- Step 1: Name + Phone -->
+            <div id="login-step1">
+                <div class="login-form-group">
+                    <label class="login-form-label">
+                        <span class="t-en">Your Name</span>
+                        <span class="t-hi">आपका नाम</span>
+                    </label>
+                    <input type="text" class="login-input" id="login-name" placeholder="Full name" autocomplete="name">
+                </div>
+                <div class="login-form-group">
+                    <label class="login-form-label">
+                        <span class="t-en">Phone</span>
+                        <span class="t-hi">फ़ोन नंबर</span>
+                    </label>
+                    <input type="tel" class="login-input" id="login-phone" placeholder="10-digit mobile number"
+                        autocomplete="tel">
+                </div>
+                <button class="login-btn" id="btn-login">
+                    <span class="t-en">Send OTP →</span>
+                    <span class="t-hi">OTP भेजें →</span>
+                </button>
+                <p class="login-error" id="login-error"></p>
+            </div>
+
+            <!-- Step 2: OTP Verification -->
+            <div id="login-step2" style="display:none;">
+                <p class="otp-instruction">
+                    <span class="t-en">🔐 Enter the OTP shown below to verify</span>
+                    <span class="t-hi">🔐 सत्यापन के लिए नीचे दिखाया OTP दर्ज करें</span>
+                </p>
+
+                <div class="otp-display-box">
+                    <span class="otp-display-label">
+                        <span class="t-en">Your OTP</span>
+                        <span class="t-hi">आपका OTP</span>
+                    </span>
+                    <span class="otp-display-code" id="otp-display-code">------</span>
+                </div>
+
+                <div class="otp-input-row" id="otp-input-row">
+                    <input type="tel" class="otp-digit" maxlength="1" data-index="0" inputmode="numeric"
+                        autocomplete="one-time-code">
+                    <input type="tel" class="otp-digit" maxlength="1" data-index="1" inputmode="numeric">
+                    <input type="tel" class="otp-digit" maxlength="1" data-index="2" inputmode="numeric">
+                    <input type="tel" class="otp-digit" maxlength="1" data-index="3" inputmode="numeric">
+                    <input type="tel" class="otp-digit" maxlength="1" data-index="4" inputmode="numeric">
+                    <input type="tel" class="otp-digit" maxlength="1" data-index="5" inputmode="numeric">
+                </div>
+
+                <button class="login-btn" id="btn-verify-otp">
+                    <span class="t-en">Verify & Enter →</span>
+                    <span class="t-hi">सत्यापित करें →</span>
+                </button>
+
+                <p class="login-error" id="otp-error"></p>
+
+                <button class="otp-back-link" id="btn-otp-back">
+                    <span class="t-en">← Change number</span>
+                    <span class="t-hi">← नंबर बदलें</span>
+                </button>
+            </div>
+
+            <!-- Language toggle on login -->
+            <button class="lang-toggle" id="lang-toggle-login" aria-label="Switch language">
+                <span class="t-en">हिंदी</span>
+                <span class="t-hi">English</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="app-container" id="app-container" style="display:none;">
+
+        <!-- ==================== HOME ==================== -->
+        <div id="screen-home" class="screen active">
+            <header class="app-header">
+                <img src="icons/logo.png" alt="MillMate" class="header-logo-img">
+                <p class="app-tagline">
+                    <span class="t-en">Your neighbourhood flour mill</span>
+                    <span class="t-hi">आपकी पड़ोस की आटा चक्की</span>
+                </p>
+                <!-- Language toggle button -->
+                <button class="lang-toggle" id="lang-toggle" aria-label="Switch language">
+                    <span class="t-en">हिंदी</span>
+                    <span class="t-hi">English</span>
+                </button>
+            </header>
+
+            <!-- Welcome Strip -->
+            <div class="welcome-strip" id="welcome-strip">
+                <span class="welcome-name" id="welcome-name">Welcome</span>
+                <button class="btn-logout-user" id="btn-logout-user">
+                    <span class="t-en">Logout</span>
+                    <span class="t-hi">लॉगआउट</span>
+                </button>
+            </div>
+
+            <!-- Today's Wheat Price -->
+            <div class="wheat-banner">
+                <span class="wheat-banner-label">
+                    <span class="t-en">Today's Wheat Price</span>
+                    <span class="t-hi">आज का गेहूं भाव</span>
+                </span>
+                <span class="wheat-banner-price" id="home-wheat-price">₹—/kg</span>
+            </div>
+
+            <!-- Quick Rebook -->
+            <div class="rebook-strip" id="rebook-strip" style="display:none;">
+                <div class="rebook-content">
+                    <span class="rebook-label">
+                        🔄 <span class="t-en">Last order</span><span class="t-hi">पिछला ऑर्डर</span>
+                    </span>
+                    <span class="rebook-detail" id="rebook-detail"></span>
+                </div>
+                <button class="rebook-btn" id="btn-rebook">
+                    <span class="t-en">Rebook</span>
+                    <span class="t-hi">फिर से</span>
+                </button>
+            </div>
+
+            <!-- Today's Slot Availability -->
+            <div class="slot-overview" id="slot-overview" style="display:none;">
+                <span class="slot-overview-icon">📅</span>
+                <span class="slot-overview-text" id="slot-overview-text"></span>
+            </div>
+
+            <!-- Service Selection -->
+            <div class="category-cards">
+                <div class="category-card grain" id="btn-grain" role="button" tabindex="0"
+                    aria-label="Book grain grinding">
+                    <div class="category-icon">🌾</div>
+                    <div class="category-text">
+                        <div class="category-label">
+                            <span class="t-en">Grain Grinding</span>
+                            <span class="t-hi">अनाज पिसाई</span>
+                        </div>
+                        <div class="category-sublabel">
+                            <span class="t-en">Wheat · Maize · Bajra · Jowar</span>
+                            <span class="t-hi">गेहूं · मक्का · बाजरा · ज्वार</span>
+                        </div>
+                    </div>
+                    <span class="category-arrow">→</span>
+                </div>
+
+                <div class="category-card masala" id="btn-masala" role="button" tabindex="0"
+                    aria-label="Book masala grinding">
+                    <div class="category-icon">🌶️</div>
+                    <div class="category-text">
+                        <div class="category-label">
+                            <span class="t-en">Masala Grinding</span>
+                            <span class="t-hi">मसाला पिसाई</span>
+                        </div>
+                        <div class="category-sublabel">
+                            <span class="t-en">Wet & Dry Masala</span>
+                            <span class="t-hi">गीला और सूखा मसाला</span>
+                        </div>
+                    </div>
+                    <span class="category-arrow">→</span>
+                </div>
+            </div>
+
+            <!-- Rate Card -->
+            <div class="rate-board" id="rate-board">
+                <div class="rate-board-header">
+                    <span class="rate-board-title">
+                        <span class="t-en">Today's Rates</span>
+                        <span class="t-hi">आज की दरें</span>
+                    </span>
+                </div>
+                <div class="rate-board-body" id="rate-board-body">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Bottom Nav -->
+            <div class="home-nav">
+                <button class="nav-btn" id="btn-my-bookings">
+                    <span class="nav-btn-icon">📋</span>
+                    <span class="t-en">My Bookings</span>
+                    <span class="t-hi">मेरी बुकिंग</span>
+                </button>
+                <button class="nav-btn" id="btn-contact">
+                    <span class="nav-btn-icon">📞</span>
+                    <span class="t-en">Contact</span>
+                    <span class="t-hi">संपर्क</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================== GRAIN BOOKING ==================== -->
+        <div id="screen-grain" class="screen">
+            <div class="screen-header">
+                <button class="back-btn" data-back="screen-home" aria-label="Go back">←</button>
+                <h2 class="screen-title">
+                    <span class="screen-title-icon">🌾</span>
+                    <span class="t-en">Grain Grinding</span>
+                    <span class="t-hi">अनाज पिसाई</span>
+                </h2>
+            </div>
+
+            <form id="grain-form" autocomplete="off" novalidate>
+                <div class="form-group">
+                    <label class="form-label" for="grain-item">
+                        <span class="t-en">Select Grain</span>
+                        <span class="t-hi">अनाज चुनें</span>
+                    </label>
+                    <select class="form-select" id="grain-item" required>
+                        <option value="" disabled selected>Choose grain type…</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="grain-service-mode-group" style="display:none;">
+                    <label class="form-label">
+                        <span class="t-en">Wheat Source</span>
+                        <span class="t-hi">गेहूं कहाँ से</span>
+                    </label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" name="grain-service" id="grain-own" value="own" checked>
+                            <label for="grain-own" class="radio-label">
+                                🏠 <span class="t-en">Own</span><span class="t-hi">अपना</span>
+                            </label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="grain-service" id="grain-shop" value="shop">
+                            <label for="grain-shop" class="radio-label">
+                                🏪 <span class="t-en">Shop</span><span class="t-hi">दुकान</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="grain-qty">
+                        <span class="t-en">Quantity</span>
+                        <span class="t-hi">मात्रा</span>
+                    </label>
+                    <div class="quantity-wrap">
+                        <input type="number" class="form-input" id="grain-qty" min="1" max="100"
+                            placeholder="How many kilograms?" required>
+                        <span class="quantity-unit">kg</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="grain-date">
+                        <span class="t-en">Pickup Date</span>
+                        <span class="t-hi">तारीख</span>
+                    </label>
+                    <input type="date" class="form-input" id="grain-date" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <span class="t-en">Pick a Time Slot</span>
+                        <span class="t-hi">समय चुनें</span>
+                    </label>
+                    <input type="hidden" id="grain-slot" required>
+
+                    <div class="slot-section-label">☀️ <span class="t-en">Morning</span><span class="t-hi">सुबह</span>
+                    </div>
+                    <div class="slot-grid" id="grain-slot-grid-am">
+                        <button type="button" class="slot-chip" data-slot="8:00 - 9:00 AM" data-target="grain-slot">
+                            <span class="slot-time">8 – 9</span><span class="slot-period">AM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-slot="9:00 - 10:00 AM" data-target="grain-slot">
+                            <span class="slot-time">9 – 10</span><span class="slot-period">AM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-slot="10:00 - 11:00 AM" data-target="grain-slot">
+                            <span class="slot-time">10 – 11</span><span class="slot-period">AM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-slot="11:00 - 12:00 PM" data-target="grain-slot">
+                            <span class="slot-time">11 – 12</span><span class="slot-period">PM</span>
+                        </button>
+                    </div>
+
+                    <div class="slot-section-label">🌤️ <span class="t-en">Afternoon</span><span
+                            class="t-hi">दोपहर</span></div>
+                    <div class="slot-grid" id="grain-slot-grid-pm">
+                        <button type="button" class="slot-chip" data-slot="12:00 - 1:00 PM" data-target="grain-slot">
+                            <span class="slot-time">12 – 1</span><span class="slot-period">PM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-slot="2:00 - 3:00 PM" data-target="grain-slot">
+                            <span class="slot-time">2 – 3</span><span class="slot-period">PM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-slot="3:00 - 4:00 PM" data-target="grain-slot">
+                            <span class="slot-time">3 – 4</span><span class="slot-period">PM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-slot="4:00 - 5:00 PM" data-target="grain-slot">
+                            <span class="slot-time">4 – 5</span><span class="slot-period">PM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-slot="5:00 - 6:00 PM" data-target="grain-slot">
+                            <span class="slot-time">5 – 6</span><span class="slot-period">PM</span>
+                        </button>
+                    </div>
+
+                    <div class="slot-capacity" id="grain-slot-capacity">
+                        <div class="slot-capacity-bar">
+                            <div class="slot-capacity-fill" id="grain-slot-fill"></div>
+                        </div>
+                        <div class="slot-capacity-text" id="grain-slot-text"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="grain-name">
+                        <span class="t-en">Your Name</span>
+                        <span class="t-hi">आपका नाम</span>
+                    </label>
+                    <input type="text" class="form-input" id="grain-name" placeholder="Full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="grain-phone">
+                        <span class="t-en">Phone</span>
+                        <span class="t-hi">फ़ोन नंबर</span>
+                    </label>
+                    <input type="tel" class="form-input" id="grain-phone" placeholder="10-digit mobile number" required>
+                </div>
+
+                <div class="price-preview">
+                    <span class="price-preview-label">
+                        <span class="t-en">Estimated Total</span>
+                        <span class="t-hi">अनुमानित कुल</span>
+                    </span>
+                    <span class="price-preview-value" id="grain-price-preview">₹0</span>
+                </div>
+
+                <button type="submit" class="btn-primary" id="grain-submit">
+                    <span class="t-en">Review Order →</span>
+                    <span class="t-hi">ऑर्डर देखें →</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- ==================== MASALA BOOKING ==================== -->
+        <div id="screen-masala" class="screen">
+            <div class="screen-header">
+                <button class="back-btn" data-back="screen-home" aria-label="Go back">←</button>
+                <h2 class="screen-title">
+                    <span class="screen-title-icon">🌶️</span>
+                    <span class="t-en">Masala Grinding</span>
+                    <span class="t-hi">मसाला पिसाई</span>
+                </h2>
+            </div>
+
+            <form id="masala-form" class="masala-form" autocomplete="off" novalidate>
+                <div class="form-group">
+                    <label class="form-label">
+                        <span class="t-en">Masala Type</span>
+                        <span class="t-hi">मसाला प्रकार</span>
+                    </label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" name="masala-type" id="masala-wet" value="Wet Masala" checked>
+                            <label for="masala-wet" class="radio-label">
+                                💧 <span class="t-en">Wet</span><span class="t-hi">गीला</span>
+                                — <strong>₹20/kg</strong>
+                            </label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="masala-type" id="masala-dry" value="Dry Masala">
+                            <label for="masala-dry" class="radio-label">
+                                🔥 <span class="t-en">Dry</span><span class="t-hi">सूखा</span>
+                                — <strong>₹30/kg</strong>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="masala-item">
+                        <span class="t-en">What are you grinding?</span>
+                        <span class="t-hi">क्या पिसवाना है?</span>
+                    </label>
+                    <input type="text" class="form-input" id="masala-item"
+                        placeholder="e.g. Mirchi, Haldi, Garam Masala, Dhaniya…" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="masala-qty">
+                        <span class="t-en">Quantity</span>
+                        <span class="t-hi">मात्रा</span>
+                    </label>
+                    <div class="quantity-wrap">
+                        <input type="number" class="form-input" id="masala-qty" min="1" max="100"
+                            placeholder="How many kilograms?" required>
+                        <span class="quantity-unit">kg</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="masala-date">
+                        <span class="t-en">Pickup Date</span>
+                        <span class="t-hi">तारीख</span>
+                    </label>
+                    <input type="date" class="form-input" id="masala-date" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <span class="t-en">Pick a Time Slot</span>
+                        <span class="t-hi">समय चुनें</span>
+                    </label>
+                    <input type="hidden" id="masala-slot" required>
+
+                    <div class="slot-section-label">☀️ <span class="t-en">Morning</span><span class="t-hi">सुबह</span>
+                    </div>
+                    <div class="slot-grid" id="masala-slot-grid-am">
+                        <button type="button" class="slot-chip" data-slot="8:00 - 9:00 AM" data-target="masala-slot">
+                            <span class="slot-time">8 – 9</span><span class="slot-period">AM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-slot="9:00 - 10:00 AM" data-target="masala-slot">
+                            <span class="slot-time">9 – 10</span><span class="slot-period">AM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-slot="10:00 - 11:00 AM" data-target="masala-slot">
+                            <span class="slot-time">10 – 11</span><span class="slot-period">AM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-slot="11:00 - 12:00 PM" data-target="masala-slot">
+                            <span class="slot-time">11 – 12</span><span class="slot-period">PM</span>
+                        </button>
+                    </div>
+
+                    <div class="slot-section-label">🌤️ <span class="t-en">Afternoon</span><span
+                            class="t-hi">दोपहर</span></div>
+                    <div class="slot-grid" id="masala-slot-grid-pm">
+                        <button type="button" class="slot-chip" data-slot="12:00 - 1:00 PM" data-target="masala-slot">
+                            <span class="slot-time">12 – 1</span><span class="slot-period">PM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-slot="2:00 - 3:00 PM" data-target="masala-slot">
+                            <span class="slot-time">2 – 3</span><span class="slot-period">PM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-slot="3:00 - 4:00 PM" data-target="masala-slot">
+                            <span class="slot-time">3 – 4</span><span class="slot-period">PM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-slot="4:00 - 5:00 PM" data-target="masala-slot">
+                            <span class="slot-time">4 – 5</span><span class="slot-period">PM</span>
+                        </button>
+                        <button type="button" class="slot-chip" data-slot="5:00 - 6:00 PM" data-target="masala-slot">
+                            <span class="slot-time">5 – 6</span><span class="slot-period">PM</span>
+                        </button>
+                    </div>
+
+                    <div class="slot-capacity" id="masala-slot-capacity">
+                        <div class="slot-capacity-bar">
+                            <div class="slot-capacity-fill" id="masala-slot-fill"></div>
+                        </div>
+                        <div class="slot-capacity-text" id="masala-slot-text"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="masala-name">
+                        <span class="t-en">Your Name</span>
+                        <span class="t-hi">आपका नाम</span>
+                    </label>
+                    <input type="text" class="form-input" id="masala-name" placeholder="Full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="masala-phone">
+                        <span class="t-en">Phone</span>
+                        <span class="t-hi">फ़ोन नंबर</span>
+                    </label>
+                    <input type="tel" class="form-input" id="masala-phone" placeholder="10-digit mobile number"
+                        required>
+                </div>
+
+                <div class="price-preview">
+                    <span class="price-preview-label">
+                        <span class="t-en">Estimated Total</span>
+                        <span class="t-hi">अनुमानित कुल</span>
+                    </span>
+                    <span class="price-preview-value" id="masala-price-preview">₹0</span>
+                </div>
+
+                <button type="submit" class="btn-primary masala-btn" id="masala-submit">
+                    <span class="t-en">Review Order →</span>
+                    <span class="t-hi">ऑर्डर देखें →</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- ==================== ORDER SUMMARY ==================== -->
+        <div id="screen-summary" class="screen">
+            <div class="screen-header">
+                <button class="back-btn" id="summary-back-btn" aria-label="Go back">←</button>
+                <h2 class="screen-title">
+                    <span class="screen-title-icon">📄</span>
+                    <span class="t-en">Order Summary</span>
+                    <span class="t-hi">ऑर्डर सारांश</span>
+                </h2>
+            </div>
+
+            <div class="summary-card">
+                <h3 class="summary-title" id="summary-heading">
+                    <span class="t-en">Your Booking</span>
+                    <span class="t-hi">आपकी बुकिंग</span>
+                </h3>
+                <div id="summary-rows"></div>
+                <div class="summary-total">
+                    <span class="summary-total-label">
+                        <span class="t-en">Total</span>
+                        <span class="t-hi">कुल</span>
+                    </span>
+                    <span class="summary-total-value" id="summary-total">₹0</span>
+                </div>
+            </div>
+
+            <button class="btn-primary success-btn" id="btn-confirm-booking">
+                <span class="t-en">✅ Confirm Booking</span>
+                <span class="t-hi">✅ बुकिंग पक्की करें</span>
+            </button>
+            <p style="text-align:center; font-size:0.78rem; color:var(--ink-muted); margin-top:8px;">
+                <span class="t-en">💵 Pay at pickup · No advance payment needed</span>
+                <span class="t-hi">💵 पिकअप पर भुगतान · अग्रिम भुगतान नहीं चाहिए</span>
+            </p>
+        </div>
+
+
+        <!-- ==================== SUCCESS ==================== -->
+        <div id="screen-success" class="screen">
+            <div class="success-container">
+                <div class="success-icon">✓</div>
+                <h2 class="success-title">
+                    <span class="t-en">Booking Confirmed!</span>
+                    <span class="t-hi">बुकिंग पक्की!</span>
+                </h2>
+                <p class="success-subtitle">
+                    <span class="t-en">Your grinding slot is reserved. Come at your selected time.</span>
+                    <span class="t-hi">आपका समय आरक्षित है। चुने हुए समय पर आएं।</span>
+                </p>
+                <div class="success-booking-id" id="success-booking-id">—</div>
+
+                <div class="success-actions">
+                    <button class="btn-whatsapp" id="btn-whatsapp-share">
+                        <span>📱</span>
+                        <span class="t-en">Share on WhatsApp</span>
+                        <span class="t-hi">WhatsApp पर भेजें</span>
+                    </button>
+                    <button class="btn-primary" id="btn-new-booking" style="margin-top:12px;">
+                        <span class="t-en">← New Booking</span>
+                        <span class="t-hi">← नई बुकिंग</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== MY BOOKINGS ==================== -->
+        <div id="screen-my-bookings" class="screen">
+            <div class="screen-header">
+                <button class="back-btn" data-back="screen-home" aria-label="Go back">←</button>
+                <h2 class="screen-title">
+                    <span class="screen-title-icon">📋</span>
+                    <span class="t-en">My Bookings</span>
+                    <span class="t-hi">मेरी बुकिंग</span>
+                </h2>
+            </div>
+
+            <div class="bookings-search">
+                <input type="tel" class="form-input" id="search-phone" placeholder="Phone number">
+                <button class="btn-search" id="btn-search-bookings">
+                    <span class="t-en">Search</span>
+                    <span class="t-hi">खोजें</span>
+                </button>
+            </div>
+
+            <div id="bookings-list">
+                <div class="empty-state">
+                    <span class="empty-state-icon">📭</span>
+                    <p class="empty-state-text">
+                        <span class="t-en">Enter your phone number to find your bookings</span>
+                        <span class="t-hi">अपना फ़ोन नंबर डालें बुकिंग खोजने के लिए</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== CONTACT ==================== -->
+        <div id="screen-contact" class="screen">
+            <div class="screen-header">
+                <button class="back-btn" data-back="screen-home" aria-label="Go back">←</button>
+                <h2 class="screen-title">
+                    <span class="screen-title-icon">📞</span>
+                    <span class="t-en">Contact Us</span>
+                    <span class="t-hi">संपर्क करें</span>
+                </h2>
+            </div>
+
+            <div class="contact-card">
+                <h3>MillMate Grinding Centre</h3>
+                <div class="contact-info">
+                    📍 Near Main Market, Your City<br>
+                    📞 +91 98765 43210<br>
+                    ⏰ 8:00 AM – 6:00 PM<br>
+                    🗓 Monday – Saturday
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
